@@ -232,20 +232,6 @@ Coming from CapSolver, 2Captcha, Anti-Captcha, or any other solver?
 
 ---
 
-## 🔒 Security
-
-- **Google OAuth only** — zero passwords stored on the server
-- **HMAC-SHA256 session tokens** with constant-time signature verification
-- **NoSQL injection protection** on all request bodies, queries, and params
-- **IDOR/BOLA protection** — users can only access their own account data
-- **Rate limiting** — sliding window IP-based rate limiter on auth endpoints
-- **Helmet CSP** — strict Content Security Policy, HSTS (1 year + preload), X-Frame-Options
-- **CORS whitelist** — only allowed origins can make credentialed requests
-- **SSRF protection** — blocks requests to private/internal IP ranges
-- **Server-side pricing** — plan costs calculated exclusively on backend, never trusts client
-
----
-
 ## ❓ FAQ
 
 <details>
