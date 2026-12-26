@@ -1,291 +1,223 @@
-# Cantarella Solver — CAPTCHA Solver API
 
-[![Website](https://img.shields.io/badge/Website-cantarellasolver.me-0ea5e9?style=for-the-badge)](https://cantarellasolver.me)
-[![Telegram](https://img.shields.io/badge/Telegram-@cantarellasolves-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/cantarellasolves)
-[![Pass Rate](https://img.shields.io/badge/Pass%20Rate-99.1%25%20Verified-22c55e?style=for-the-badge)](https://cantarellasolver.me)
-[![Average Speed](https://img.shields.io/badge/Avg%20Speed-~3s-orange?style=for-the-badge)](https://cantarellasolver.me)
+# Cantarella Solver — CAPTCHA Testing API
 
-> **High-performance CAPTCHA solver API for Cloudflare Turnstile, IUAM, Kasada, AWS WAF, and Akamai Bot Manager.**
-> Built for web scrapers, automation bots, and data pipelines. Get valid tokens and clearance cookies in **~3 seconds** with **99.1%+ verified pass rate**.
+[![Website](https://img.shields.io/badge/Website-CantarellaSolver-0ea5e9?style=for-the-badge)](https://cantarellasolver.me)
+[![Telegram](https://img.shields.io/badge/Telegram-Community-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/cantarellasolves)
 
-| Requests Processed | Verified Pass Rate | Average Solve Time | PAYGO Rate |
-| :----------------: | :----------------: | :----------------: | :--------: |
-| **1M+** | **99.1%** | **~3s** | **$0.05 / 1K** |
-
-> **Failed solves are never billed.** Only pay for verified, valid tokens and clearances.
-> 🎁 **Free Trial:** 1,000 free solves automatically included upon signup — no credit card required.
+API platform for authorized CAPTCHA testing, application quality assurance, and security research.
 
 ---
 
-## 🔍 Why Cantarella Solver
+## Table of Contents
 
-- ⚡ **Fast Solving:** Average solve time of **~3 seconds** across all engines.
-- 🛡️ **5 Solver Engines:** Cloudflare Turnstile, Cloudflare IUAM, Kasada, AWS WAF, and Akamai Bot Manager — all through one `/task` endpoint.
-- 💸 **Lowest Cost:** Just **$0.05 per 1,000 solves** ($0.00005/solve). Failed challenges cost nothing.
-- 📈 **High Concurrency:** Scale from 1 free thread to 1,000+ concurrent threads with unlimited plans.
-- 🌐 **Proxy Support:** Solve directly or pass your own HTTP/HTTPS/SOCKS5 proxies for IP-matched clearance.
-- 🔄 **Drop-in Migration:** Compatible with CapSolver, 2Captcha, Anti-Captcha — just swap the base URL.
-- 🔒 **Secure:** Google OAuth login only, HMAC-SHA256 session tokens, NoSQL injection protection, IDOR guards, rate limiting, and full Helmet CSP headers.
-
----
-
-## 🧩 Supported Engines
-
-| Engine | Mode | Output |
-| :----- | :--- | :----- |
-| **Cloudflare Turnstile** | `turnstile` | Valid `cf-turnstile-response` token |
-| **Cloudflare IUAM** | `iuam` | `cf_clearance` cookie + User-Agent |
-| **Kasada** | `kasada` | `x-kpsdk-ct`, `x-kpsdk-cd`, `x-kpsdk-v` headers |
-| **AWS WAF** | `aws-waf` | `aws-waf-token` cookie |
-| **Akamai Bot Manager** | `akamai` | Validated `_abck` cookie |
+- [Overview](#overview)
+- [Supported Technologies](#supported-technologies)
+- [Pricing](#pricing)
+- [Getting Started](#getting-started)
+- [Security](#security)
+- [Payment Methods](#payment-methods)
+- [FAQ](#faq)
+- [Responsible Use](#responsible-use)
+- [Support](#support)
 
 ---
 
-## 💰 Pricing & Plans
+## Overview
 
-### 1. Pay-As-You-Go (PAYGO)
+Cantarella Solver provides a unified API platform for testing CAPTCHA and challenge-based security integrations in authorized environments.
 
-Pay only for successful solves. No monthly commitments.
+### Platform Features
 
-- **Rate per solve:** $0.00005
-- **Rate per 1,000 solves:** $0.05
-- **Free trial:** 1,000 solves included at signup
-
-| Solves | Cost |
-| -----: | ---: |
-| 1,000 | **$0.05** |
-| 10,000 | **$0.50** |
-| 50,000 | **$2.50** |
-| 100,000 | **$5.00** |
-| 500,000 | **$25.00** |
-| 1,000,000 | **$50.00** |
+- Unified API architecture
+- API key authentication
+- Concurrent request management
+- Automatic load balancing
+- Usage monitoring dashboard
+- Pay-as-you-go billing
+- Dedicated subscription plans
 
 ---
 
-### 2. Unlimited Concurrency Plans
+## Supported Technologies
 
-Dedicated thread pools with **zero per-solve fees**. Solve 24/7 without counting requests.
+| Technology | Testing Category |
+| :--- | :--- |
+| Cloudflare Turnstile | CAPTCHA integration testing |
+| Cloudflare IUAM | Challenge compatibility testing |
+| Kasada | Security integration testing |
+| AWS WAF | Web application security testing |
+| Akamai Bot Manager | Bot management testing |
 
-| Plan | Threads | Daily (24h) | Weekly (7d) | Monthly (30d) |
-| :--- | :-----: | ----------: | ----------: | ------------: |
-| **Core** | 100 | $4.25 | $30.00 | $120.00 |
-| **Growth** | 200 | $8.50 | $60.00 | $240.00 |
-| **Scale** | 500 | $21.50 | $150.00 | $600.00 |
-| **Unlimited** ⭐ | 1,000 | $42.50 | $300.00 | $1,200.00 |
-
-All plans include auto load-balancing, ~3 second solve times, and all 5 solver engines.
-
----
-
-### 3. Custom Thread Pools
-
-Need a specific thread count? Custom pools scale linearly:
-
-| Duration | Rate Per Thread | Example (250 Threads) |
-| :------- | :-------------: | :-------------------- |
-| Daily | $0.0425 / thread | 250 × $0.0425 = **$10.63** |
-| Weekly | $0.30 / thread | 250 × $0.30 = **$75.00** |
-| Monthly | $1.20 / thread | 250 × $1.20 = **$300.00** |
+Testing must be restricted to systems you own or have explicit permission to assess.
 
 ---
 
-## ⚡ Quick Start
+## Pricing
 
-All requests use a single endpoint:
+### Pay-As-You-Go
 
-```http
-POST https://cantarellasolver.me/task
-Wuwa-Api-Key: YOUR_API_KEY
-Content-Type: application/json
-```
+Usage-based billing without monthly commitments.
 
-### Cloudflare Turnstile (Python)
+| Usage | Price |
+| ---: | ---: |
+| 1,000 | $0.05 |
+| 10,000 | $0.50 |
+| 50,000 | $2.50 |
+| 100,000 | $5.00 |
+| 500,000 | $25.00 |
+| 1,000,000 | $50.00 |
 
-```python
-import requests
+- Rate per request: $0.00005
+- Minimum top-up: $5
+- Failed requests are not billed, subject to billing terms.
 
-response = requests.post(
-    "https://cantarellasolver.me/task",
-    headers={"Wuwa-Api-Key": "YOUR_API_KEY"},
-    json={
-        "mode": "turnstile",
-        "url": "https://target-website.com/login",
-        "sitekey": "0x4AAAAAAA48l90EkbvST26P",
-    },
-    timeout=30
-)
+### Subscription Plans
 
-print(response.json())
-# → {"token": "0.3g00PIzENb3goEq4...", "elapsed": "2.8s", "status": "completed"}
-```
+| Plan | Threads | Daily | Weekly | Monthly |
+| :--- | ---: | ---: | ---: | ---: |
+| Core | 100 | $4.25 | $30 | $120 |
+| Growth | 200 | $8.50 | $60 | $240 |
+| Scale | 500 | $21.50 | $150 | $600 |
+| Unlimited | 1,000 | $42.50 | $300 | $1,200 |
 
-### Cloudflare IUAM (Python)
+### Custom Plans
 
-```python
-import requests
+| Duration | Rate per Thread |
+| :--- | ---: |
+| Daily | $0.0425 |
+| Weekly | $0.30 |
+| Monthly | $1.20 |
 
-response = requests.post(
-    "https://cantarellasolver.me/task",
-    headers={"Wuwa-Api-Key": "YOUR_API_KEY"},
-    json={
-        "mode": "iuam",
-        "url": "https://target-website.com/",
-        # "proxy": "socks5://user:pass@host:port"  # Optional
-    },
-    timeout=35
-)
+Contact support for custom requirements.
 
-print(response.json())
-# → {"headers": {"Cookie": "cf_clearance=...", "User-Agent": "..."}, "elapsed": "2.1s", "status": "completed"}
-```
-
-### Node.js / TypeScript
-
-```typescript
-const response = await fetch("https://cantarellasolver.me/task", {
-  method: "POST",
-  headers: {
-    "Wuwa-Api-Key": "YOUR_API_KEY",
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({
-    mode: "turnstile",
-    url: "https://target-website.com/login",
-    sitekey: "0x4AAAAAAA48l90EkbvST26P"
-  })
-});
-
-const data = await response.json();
-console.log("Token:", data.token);
-```
-
-### cURL
-
-```bash
-curl -X POST https://cantarellasolver.me/task \
-  -H "Wuwa-Api-Key: YOUR_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "mode": "turnstile",
-    "url": "https://target-website.com/login",
-    "sitekey": "0x4AAAAAAA48l90EkbvST26P"
-  }'
-```
+Subscription availability, usage restrictions, and billing terms are subject to the current platform policies.
 
 ---
 
-## 📋 API Reference
+## Getting Started
 
-### Request Parameters
+1. Visit the official website.
+2. Create an account.
+3. Review the platform documentation and acceptable-use policy.
+4. Configure an authorized testing environment.
+5. Manage API credentials through the dashboard.
+6. Monitor request activity and usage.
 
-| Field | Required | Engines | Description |
-| ----- | :------: | ------- | ----------- |
-| `mode` | ✅ | All | Engine mode: `turnstile`, `iuam`, `kasada`, `aws-waf`, `akamai` |
-| `url` | ✅ | All | Target URL hosting the challenge |
-| `sitekey` | ✅ | Turnstile | Turnstile public sitekey (`0x4AAA...`) |
-| `action` | ❌ | Turnstile | Optional widget `action` parameter |
-| `cdata` | ❌ | Turnstile | Optional custom `cData` string |
-| `proxy` | ❌ | All | Optional proxy: `http://`, `https://`, or `socks5://` format |
+### API Key Security
 
-### Success Response (200)
-
-**Turnstile:**
-```json
-{
-  "token": "0.3g00PIzENb3goEq4-D.....",
-  "elapsed": "2.8s",
-  "status": "completed"
-}
-```
-
-**IUAM:**
-```json
-{
-  "headers": {
-    "Cookie": "cf_clearance=cZ3ow5J194Lyer0BTI64.....;",
-    "User-Agent": "Mozilla/5.0 ..."
-  },
-  "elapsed": "2.1s",
-  "status": "completed"
-}
-```
-
-### Error Response
-
-Failed solves are **never billed**:
-```json
-{
-  "message": "Challenge solve failed or timed out",
-  "status": "failed"
-}
-```
+- Never expose API keys in public repositories.
+- Store credentials in environment variables.
+- Rotate compromised API keys immediately.
+- Restrict access to authorized applications.
+- Monitor account activity regularly.
 
 ---
 
-## 🔄 Drop-in Migration
+## Security
 
-Coming from CapSolver, 2Captcha, Anti-Captcha, or any other solver?
+The platform's stated security features include:
 
-1. Change your base URL to `https://cantarellasolver.me`
-2. Set your API key header to `Wuwa-Api-Key: YOUR_KEY`
-3. Done — the request/response format is compatible.
+| Feature | Purpose |
+| :--- | :--- |
+| Google OAuth | Account authentication |
+| HMAC-SHA256 | Session integrity |
+| Input validation | Request validation |
+| IDOR protection | Resource access control |
+| Rate limiting | API abuse prevention |
+| Content Security Policy | Browser security |
+| NoSQL injection protection | Database security |
+
+Security controls should be independently tested and periodically reviewed.
 
 ---
 
-## ❓ FAQ
+## Payment Methods
+
+Cryptocurrency payments are supported through CCPayment.
+
+| Currency | Symbol |
+| :--- | :--- |
+| Tether | USDT |
+| Bitcoin | BTC |
+| Ethereum | ETH |
+| Solana | SOL |
+| TRON | TRX |
+
+**Minimum top-up:** $5
+
+---
+
+## FAQ
 
 <details>
-<summary><b>How to solve Cloudflare Turnstile?</b></summary>
+<summary><strong>What is Cantarella Solver?</strong></summary>
 
-Send a POST request to `https://cantarellasolver.me/task` with `mode: "turnstile"`, the target `url`, and the Turnstile `sitekey`. You'll receive a valid token in ~3 seconds.
+An API platform for authorized CAPTCHA integration testing,
+quality assurance, and security research.
+
 </details>
 
 <details>
-<summary><b>How to bypass Cloudflare IUAM (Under Attack Mode)?</b></summary>
+<summary><strong>How does billing work?</strong></summary>
 
-Send a request with `mode: "iuam"` and the target URL. The solver navigates the challenge and returns a valid `cf_clearance` cookie and matching `User-Agent` for session continuity.
+The platform provides usage-based billing and subscription
+plans. Review the dashboard for current billing conditions.
+
 </details>
 
 <details>
-<summary><b>What's the pricing?</b></summary>
+<summary><strong>Are failed requests billed?</strong></summary>
 
-Free single-thread solving up to 1,000 solves. Pay-As-You-Go at $0.05 per 1,000 solves. Unlimited thread plans for high-volume 24/7 solving.
+Failed requests are not billed under the stated pricing policy.
+
 </details>
 
 <details>
-<summary><b>Is single-thread solving really free?</b></summary>
+<summary><strong>Are custom plans available?</strong></summary>
 
-Yes. Register, get an API key, and solve with zero balance on a single thread — up to 1,000 solves.
+Yes. Contact support for custom subscription requirements.
+
 </details>
 
 <details>
-<summary><b>Can I use my own proxies?</b></summary>
+<summary><strong>How can I contact support?</strong></summary>
 
-Yes — HTTP, HTTPS, and SOCKS5. For IUAM, proxies ensure cookies match your scraper's IP address.
-</details>
+Contact the official Telegram community or visit the website.
 
-<details>
-<summary><b>Can I migrate from another solver?</b></summary>
-
-Yes. Drop-in compatible with CapSolver, 2Captcha, and Anti-Captcha. Just switch the base URL and API key header.
 </details>
 
 ---
 
-## 💳 Payment Methods
+## Responsible Use
 
-- **Crypto:** USDT, BTC, ETH, SOL, TRX via CCPayment (instant crediting)
-- **Minimum top-up:** $5
+This service is intended for:
+
+- Authorized security testing
+- Application quality assurance
+- CAPTCHA integration validation
+- Controlled research environments
+
+Do not use the service to circumvent security controls on
+third-party systems without explicit authorization.
 
 ---
 
-## 🤝 Support & Community
+## Support
 
 | Channel | Link |
-| :------ | :--- |
-| **Website & Dashboard** | [cantarellasolver.me](https://cantarellasolver.me) |
-| **Telegram** | [@cantarellasolves](https://t.me/cantarellasolves) |
+| :--- | :--- |
+| Official Website | [cantarellasolver.me](https://cantarellasolver.me) |
+| Dashboard | [Open Dashboard](https://cantarellasolver.me) |
+| Telegram | [@cantarellasolves](https://t.me/cantarellasolves) |
 
 ---
 
-© 2026 Cantarella Solver. High-performance CAPTCHA solving API.
+<div align="center">
+
+**Cantarella Solver**
+
+[Website](https://cantarellasolver.me) · [Telegram](https://t.me/cantarellasolves)
+
+Copyright © 2026 Cantarella Solver. All rights reserved.
+
+</div>
